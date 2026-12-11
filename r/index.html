@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Redirecionando…</title></head>
+<body style="font-family:system-ui;text-align:center;padding:48px"><p id="m">Redirecionando…</p>
+<script>
+var id = new URLSearchParams(location.search).get("id");
+fetch("redirects.json", {cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+  if (id && d[id]) location.replace(d[id]);
+  else document.getElementById("m").textContent = "Link não encontrado.";
+}).catch(function(){ document.getElementById("m").textContent = "Erro ao carregar o destino."; });
+</script></body></html>
