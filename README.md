@@ -1,0 +1,1 @@
+# Gerador-EAN-e-QR
